@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Friendship Day, My Love 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+    
+    <!-- Music Toggle -->
+    <div class="music-toggle" id="musicToggle">
+        <span class="music-icon">🎵</span>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">🌸</div>
+        <div class="heart">💕</div>
+        <div class="heart">🌺</div>
+        <div class="heart">💗</div>
+        <div class="heart">🌷</div>
+    </div>
+
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Welcome Page -->
+        <div class="page active" id="welcome">
+            <div class="content">
+                <h1 class="title">Happy Friendship Day, My Love 💖</h1>
+                <p class="message">You're my sunshine, my heart, and my best friend.</p>
+                <button class="btn primary-btn" onclick="nextPage('friendship')">
+                    Click to Begin the Journey 💫
+                </button>
+            </div>
+        </div>
+
+        <!-- Our Friendship Page -->
+        <div class="page" id="friendship">
+            <div class="content">
+                <h2 class="title">Our Beautiful Friendship 💕</h2>
+                <p class="story">
+                    From the moment we first met, I knew there was something special about you. 
+                    Our friendship began with simple conversations and grew into something beautiful 
+                    and meaningful. Every day with you feels like a blessing, and I'm so grateful 
+                    to have you as my best friend and the love of my life.
+                </p>
+                <div class="button-group">
+                    <button class="btn secondary-btn" onclick="openModal('first-memory')">
+                        Show Our First Memories 📷
+                    </button>
+                    <button class="btn primary-btn" onclick="nextPage('adventures')">
+                        Next: Our Adventures 🌸
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Adventures Page -->
+        <div class="page" id="adventures">
+            <div class="content">
+                <h2 class="title">Our Amazing Adventures Together 🌟</h2>
+                <p class="story">
+                    Every moment we spend together is an adventure I cherish. From our quiet coffee dates 
+                    to our spontaneous road trips, from laughing until our stomachs hurt to holding each 
+                    other during difficult times. You make every day feel like a beautiful journey.
+                </p>
+                <div class="photo-gallery">
+                    <button class="btn photo-btn" onclick="openModal('photo1')">
+                        Photo 1 📸
+                    </button>
+                    <button class="btn photo-btn" onclick="openModal('photo2')">
+                        Photo 2 💑
+                    </button>
+                    <button class="btn photo-btn" onclick="openModal('photo3')">
+                        Photo 3 🌸
+                    </button>
+                </div>
+                <button class="btn primary-btn" onclick="nextPage('love-letter')">
+                    Next: My Message For You 💌
+                </button>
+            </div>
+        </div>
+
+        <!-- Love Letter Page -->
+        <div class="page" id="love-letter">
+            <div class="content">
+                <h2 class="title">My Heart's Message to You 💌</h2>
+                <div class="letter">
+                    <p>My Dearest Love,</p>
+                    <p>
+                        On this special Friendship Day, I want to tell you how much you mean to me. 
+                        You're not just my girlfriend, you're my best friend, my confidant, my soulmate. 
+                        Every day with you is a gift I treasure deeply.
+                    </p>
+                    <p>
+                        Your smile brightens my darkest days, your laugh is the sweetest music to my ears, 
+                        and your love gives me strength I never knew I had. You understand me like no one else, 
+                        and you accept me for exactly who I am.
+                    </p>
+                    <p>
+                        Thank you for being my rock, my cheerleader, my partner in crime, and my everything. 
+                        I promise to love you more with each passing day, to be there for you always, 
+                        and to make you smile every single day.
+                    </p>
+                    <p>With all my love, forever and always,</p>
+                    <p class="signature">Your Love ❤️</p>
+                </div>
+                <button class="btn primary-btn" onclick="nextPage('final-surprise')">
+                    Final Surprise 🎁
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Surprise Page -->
+        <div class="page" id="final-surprise">
+            <div class="content">
+                <h2 class="title">My Final Surprise for You 🎁</h2>
+                <div class="surprise-animation">
+                    <div class="bouncing-heart">💖</div>
+                    <div class="bear-hug">🤗</div>
+                </div>
+                <p class="final-message">I love you forever ❤️</p>
+                <div class="button-group">
+                    <button class="btn secondary-btn" onclick="replayMusic()">
+                        Replay Music 🎵
+                    </button>
+                    <button class="btn primary-btn" onclick="goToPage('welcome')">
+                        Start Over 💫
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows">
+        <button class="nav-arrow left" onclick="previousPage()">‹</button>
+        <button class="nav-arrow right" onclick="nextPage()">›</button>
+    </div>
+
+    <!-- Image Modals -->
+    <div class="modal" id="first-memory-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Our First Memories 📷</h3>
+            <div class="modal-image">
+                <img src="https://via.placeholder.com/400x300/ffb6c1/ffffff?text=Our+First+Memory" alt="Our First Memory">
+            </div>
+            <p>This is where our beautiful journey began... 💕</p>
+        </div>
+    </div>
+
+    <div class="modal" id="photo1-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Adventure Photo 1 📸</h3>
+            <div class="modal-image">
+                <img src="https://via.placeholder.com/400x300/ffb6c1/ffffff?text=Adventure+1" alt="Adventure 1">
+            </div>
+            <p>Remember this amazing day? 🌟</p>
+        </div>
+    </div>
+
+    <div class="modal" id="photo2-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Adventure Photo 2 💑</h3>
+            <div class="modal-image">
+                <img src="https://via.placeholder.com/400x300/ffb6c1/ffffff?text=Adventure+2" alt="Adventure 2">
+            </div>
+            <p>Another beautiful memory together 💕</p>
+        </div>
+    </div>
+
+    <div class="modal" id="photo3-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Adventure Photo 3 🌸</h3>
+            <div class="modal-image">
+                <img src="https://via.placeholder.com/400x300/ffb6c1/ffffff?text=Adventure+3" alt="Adventure 3">
+            </div>
+            <p>This moment was pure magic ✨</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
